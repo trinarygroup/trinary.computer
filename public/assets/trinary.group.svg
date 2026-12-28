@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <linearGradient id="gradient" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="122" y2="122">
+    <stop stop-color="#2c0197" />
+    <stop offset="1" stop-color="#e6649b" />
+  </linearGradient>
+  <path fill="url(#gradient)" fill-rule="evenodd" d="
+    M6 6h58v58Z M14.45 9.5H60.5v46.05Z
+    M64 6h58v58Z M72.45 9.5h46.05v46.05Z
+    M64 64h58v58Z M72.45 67.5h46.05v46.05Z" />
+</svg>

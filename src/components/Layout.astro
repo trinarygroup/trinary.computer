@@ -26,13 +26,13 @@ const canonical = new URL(path, Astro.site);
     <link rel="canonical" href={canonical} />
     {translation && [page, translation].map(p => <link rel="alternate" hreflang={p.locale} href={new URL(p.path, Astro.site)} />)}
     <link rel="alternate" type="application/rss+xml" title={text.site} href="/feed.xml" />
-    <link rel="icon" href="/assets/trinary.group.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/trinary.group.svg" />
   </head>
   <body class:list={{ display: page.minimal, mobile: page.slug === 'sinchron/mobile/i/' }}>
     <header class="top">
       <nav class="wrap flex flex-wrap items-center gap-4 py-4">
         <a class="brand mr-auto flex items-center gap-2" href={local(locale, '/')}>
-          <img width="32" height="32" src="/assets/trinary.group.png" alt="" /> {text.site}
+          <img width="32" height="32" src="/assets/trinary.group.svg" alt="" /> {text.site}
         </a>
         <a href={local(locale, '/projects/')}>{text.projects}</a>
         <a href={local(locale, '/kb/')}>{text.kb}</a>
