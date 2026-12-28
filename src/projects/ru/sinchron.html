@@ -1,24 +1,3 @@
----
-layout: project
-permalink: /projects/sinchron/
-title: "Синхрон — троичные аналоговые часы"
-name: "Синхрон"
-excerpt: "Троичные аналоговые часы"
-order: 3
----
-<a href="/projects/sinchron/fullscreen"><canvas id="trinary-clock-sinchron-canvas" width="300" height="150"></canvas></a>
-<script type="text/javascript">
-//<![CDATA[
-$(document).ready(function(){
-    var tc = new trinary.clock.Sinchron($("#trinary-clock-sinchron-canvas")[0]);
-    tc.sinus.hour.amplitude = 0.97;
-    tc.sinus.minute.amplitude = 0.65;
-    tc.sinus.second.amplitude = 0.35;
-    tc.sinus.millisecond.amplitude = 0.1;
-    tc.canvas();
-});
-//]]>
-</script>
 <h4>
   Немного теории
 </h4>
@@ -35,31 +14,31 @@ $(document).ready(function(){
   Кривая часов
 </h4>
 <p>
-  <img alt="Час" src="{{ "/assets/images/trinary.clock.sinchron.guide.hour.png" | relative_url }}">
+  <img alt="Час" src="/assets/images/trinary.clock.sinchron.guide.hour.png">
 </p>
 <h4>
   Кривая минут
 </h4>
 <p>
-  <img alt="Минута" src="{{ "/assets/images/trinary.clock.sinchron.guide.min.png" | relative_url }}">
+  <img alt="Минута" src="/assets/images/trinary.clock.sinchron.guide.min.png">
 </p>
 <h4>
   Кривая секунд
 </h4>
 <p>
-  <img alt="Секунда" src="{{ "/assets/images/trinary.clock.sinchron.guide.sec.png" | relative_url }}">
+  <img alt="Секунда" src="/assets/images/trinary.clock.sinchron.guide.sec.png">
 </p>
 <h4>
   Кривая милисекунд
 </h4>
 <p>
-  <img alt="Милисекунда" src="{{ "/assets/images/trinary.clock.sinchron.guide.msec.png" | relative_url }}">
+  <img alt="Милисекунда" src="/assets/images/trinary.clock.sinchron.guide.msec.png">
 </p>
 <h4>
   Пример
 </h4>
 <p>
-  <img alt="Пример" src="{{ "/assets/images/trinary.clock.sinchron.guide.sample.png" | relative_url }}">
+  <img alt="Пример" src="/assets/images/trinary.clock.sinchron.guide.sample.png">
 </p>
 <p>
   На привёденном рисунке значение времени: 12 часов дня, 15 минут, 37 секунд, 0 миллисекунд.
