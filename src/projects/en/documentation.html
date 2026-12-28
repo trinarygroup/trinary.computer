@@ -1,0 +1,76 @@
+<p><a href="/projects/setunws/">Setun WS</a> emulates the Soviet Setun ternary computer. The control panel shows the registers and switches. Below it are the punched tape readers, printer and memory banks.</p>
+<h2>Running a program</h2>
+<ol>
+  <li>Copy a program from the <a href="/projects/setunws/quick-start">quick start</a>. Paste it into the FT-1 reader and click <strong>Load tape</strong>.</li>
+  <li>Press <strong>Boot</strong> to transfer the tape into memory. Watch the register lights as the machine runs.</li>
+  <li>Press <strong>Start</strong> to resume execution. In <strong>Single step</strong> mode, each press executes one instruction.</li>
+  <li>Read the output on the EUM-46 printer. The test programs print their names in Cyrillic.</li>
+</ol>
+<p><strong>Execute</strong> runs the instruction set on the panel switches. The <strong>Stop</strong> control is not implemented.</p>
+<h2>Memory and peripherals</h2>
+<p>Like the original machine, the emulator has three banks of 54 memory locations. Addresses and contents can be written in ternary or nonary. On Setun, a nine-trit shift register converted serial input to parallel data for storage and serialized each word read from memory.</p>
+<p>FT-1 and FT-2 are photoelectric punched tape readers. The original machine could print on an EUM-46 electric typewriter or punch a tape. The emulator implements part of the typewriter’s functionality.</p>
+<h2>Registers</h2>
+<ul>
+  <li><strong>S</strong> is the 18-trit result register. It shifts in either direction. A multiplication can copy S into R as the multiplier or use S as the multiplicand. Values from memory and the normalization shift count pass through the adder on their way to S.</li>
+  <li><strong>R</strong> holds the multiplier. Its 18 flip-flops control the multiplier gates.</li>
+  <li><strong>F</strong> is the five-trit address modifier. <strong>C</strong> is the five-trit instruction address.</li>
+  <li><strong>K</strong> holds a nine-trit instruction: a five-trit address in a right-shifting register, three trits selecting an operation and one trit controlling address modification.</li>
+  <li><strong>ω</strong> (w) determines whether a conditional jump is taken.</li>
+  <li><strong>Drum</strong> holds the address of the last magnetic drum zone accessed.</li>
+</ul>
+<h2>Instruction set</h2>
+<p>A* is the effective address. Parentheses mean “the contents of” and an arrow points to the destination. The nonary column uses the Latin tape alphabet, including <code>x</code> for −3.</p>
+<table>
+  <thead><tr><th>Ternary</th><th>Nonary</th><th>Operation</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td>+00</td><td>30</td><td>Load S</td><td>(A*) → S</td></tr>
+    <tr><td>+0+</td><td>33</td><td>Add to S</td><td>(S) + (A*) → S</td></tr>
+    <tr><td>+0-</td><td>3x</td><td>Subtract from S</td><td>(S) − (A*) → S</td></tr>
+    <tr><td>++0</td><td>40</td><td>Multiply 0</td><td>(S) → R; (A*)(R) → S</td></tr>
+    <tr><td>+++</td><td>43</td><td>Multiply +</td><td>(S) + (A*)(R) → S</td></tr>
+    <tr><td>++-</td><td>4x</td><td>Multiply −</td><td>(A*) + (S)(R) → S</td></tr>
+    <tr><td>+-0</td><td>20</td><td>Multiply trit by trit</td><td>(A*) [×] (S) → S</td></tr>
+    <tr><td>+-+</td><td>23</td><td>Load R</td><td>(A*) → R</td></tr>
+    <tr><td>+--</td><td>2x</td><td>Halt</td><td>Stop; (A*) → R</td></tr>
+    <tr><td>0+0</td><td>10</td><td>Jump if zero</td><td>A* → C if w = 0</td></tr>
+    <tr><td>0++</td><td>13</td><td>Jump if positive</td><td>A* → C if w = +</td></tr>
+    <tr><td>0+-</td><td>1x</td><td>Jump if negative</td><td>A* → C if w = −</td></tr>
+    <tr><td>000</td><td>00</td><td>Jump</td><td>A* → C</td></tr>
+    <tr><td>00+</td><td>03</td><td>Store C</td><td>(C) → A*</td></tr>
+    <tr><td>00-</td><td>0x</td><td>Store F</td><td>(F) → A*</td></tr>
+    <tr><td>0-0</td><td>z0</td><td>Load F</td><td>(A*) → F</td></tr>
+    <tr><td>0--</td><td>zx</td><td>Add to F</td><td>(F) + (A*) → F</td></tr>
+    <tr><td>0-+</td><td>z3</td><td>Add C and store in F</td><td>(C) + (A*) → F</td></tr>
+    <tr><td>-+0</td><td>y0</td><td>Shift</td><td>Shift (S) by (A*) → S</td></tr>
+    <tr><td>-++</td><td>y3</td><td>Store S</td><td>(S) → A*</td></tr>
+    <tr><td>-+-</td><td>yx</td><td>Normalize</td><td>Normalize (S) → A*; shift count → S</td></tr>
+    <tr><td>-00</td><td>x0</td><td>Input/output</td><td>Read into or write from core memory</td></tr>
+    <tr><td>-0+</td><td>x3</td><td>Write drum</td><td>Core → drum</td></tr>
+    <tr><td>-0-</td><td>xx</td><td>Read drum</td><td>Drum → core</td></tr>
+    <tr><td>--0</td><td>w0</td><td>Unused</td><td>Stop</td></tr>
+    <tr><td>--+</td><td>w3</td><td>Unused</td><td>Stop</td></tr>
+    <tr><td>---</td><td>wx</td><td>Unused</td><td>Stop</td></tr>
+  </tbody>
+</table>
+<table id="nonary-to-trinary-encode">
+  <caption>Each nonary digit represents two trits</caption>
+  <thead><tr><th>Latin</th><th>Cyrillic</th><th>Ternary</th></tr></thead>
+  <tbody>
+    <tr><td>4</td><td>ч</td><td>++</td></tr>
+    <tr><td>3</td><td>3</td><td>+0</td></tr>
+    <tr><td>2</td><td>2</td><td>+-</td></tr>
+    <tr><td>1</td><td>1</td><td>0+</td></tr>
+    <tr><td>0</td><td>0</td><td>00</td></tr>
+    <tr><td>z</td><td>ц</td><td>0-</td></tr>
+    <tr><td>y</td><td>у</td><td>-+</td></tr>
+    <tr><td>x</td><td>х</td><td>-0</td></tr>
+    <tr><td>w</td><td>ж</td><td>--</td></tr>
+  </tbody>
+</table>
+<h2>Diagnostic tapes</h2>
+<h3>Test 1: general check</h3>
+<p>This three-zone tape tests all machine operations. Boot loads it through FT-1 and checks the input automatically. On the original machine a checksum mismatch halted the machine. The operator repositioned the tape at the beginning of the affected zone and pressed Start to read it again.</p>
+<p>A halt during the test identifies the group of operations that produced an incorrect result, not the faulty component. The original running time was 11 seconds.</p>
+<h3>Test 4: multiplier check</h3>
+<p>This two-zone tape tests the multiplier. Use the same FT-1 boot procedure with automatic input checking. The original running time was about two minutes.</p>

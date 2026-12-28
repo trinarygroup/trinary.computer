@@ -1,0 +1,53 @@
+---
+import { local, type Locale } from '../i18n';
+import SetunPanel from './SetunPanel.svelte';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const galleries = [
+  {
+    ru: 'ЭВМ «Сетунь» и её эмулятор', en: 'The Setun computer and its emulator',
+    photos: [
+      ['article.setunws.setun59.jpg', 'ЭВМ «Сетунь», 1959 год', 'Setun computer, 1959'],
+      ['article.setunws.setun61.jpg', 'Промышленный образец на ВДНХ, 1961 год', 'Production model at VDNKh, 1961'],
+      ['article.setunws.pult.png', 'Пульт эмулятора «Сетунь ВС»', 'Setun WS emulator control panel'],
+    ],
+  },
+  {
+    ru: 'Конференция «50 лет ЭВМ „Сетунь“»', en: 'Conference celebrating 50 years of Setun',
+    photos: [
+      ['setun50years.msu.jpg', 'Главное здание МГУ в тумане', 'Moscow State University in the fog'],
+      ['setun50years.stand.jpg', 'Юбилейный стенд', 'Anniversary exhibit'],
+      ['setun50years.general.jpg', 'Команда разработчиков', 'The development team'],
+      ['setun50years.vcm.jpg', 'Доклад об истории компьютеров', 'Talk on computer history'],
+      ['setun50years.topology.jpg', 'Доклад о топологии', 'Talk on topology'],
+      ['setun50years.npb.jpg', 'Н. П. Брусенцов у доски', 'Nikolay Brusentsov at the blackboard'],
+      ['setun50years.ai.jpg', 'Обсуждение искусственного интеллекта', 'Discussion of artificial intelligence'],
+      ['setun50years.el.jpg', 'Обсуждение электроники', 'Discussion of electronics'],
+      ['setun50years.setunws.jpg', 'Демонстрация «Сетунь ВС»', 'Setun WS demonstration'],
+    ],
+  },
+];
+---
+<ul class="list-unstyled">
+  <li><a href={local(locale, '/projects/setunws/quick-start')}>{locale === 'en' ? 'Quick start and test programs' : 'Быстрый старт'}</a></li>
+  <li><a href={local(locale, '/projects/setunws/documentation')}>{locale === 'en' ? 'User guide' : 'Руководство'}</a></li>
+</ul>
+<SetunPanel client:load {locale} />
+{galleries.map(gallery => (
+  <details>
+    <summary>{gallery[locale]}</summary>
+    <div class="gallery">
+      {gallery.photos.map(([file, ru, en]) => (
+        <a href={`/images/${file}`}>
+          <img src={`/images/${file}`} alt={locale === 'ru' ? ru : en} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  </details>
+))}
+<style>
+  details { margin-top: 1rem; }
+  summary { cursor: pointer; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .gallery img { display: block; width: 100%; height: auto; }
+</style>

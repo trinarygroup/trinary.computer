@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../i18n';
+import test1 from '../lib/setun/tapes/test1.txt?raw';
+import test4 from '../lib/setun/tapes/test4.txt?raw';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+---
+<ol>
+    <li>
+        {en ? <>Copy one of these programs into the FT-1 text box in the <a href="/projects/setunws/">emulator</a>. Click <strong>Load tape</strong>.</> : 'Загрузить в ФТ-1 одну из программ:'}<br>
+        <div class="program">
+            <h4>{en ? 'Test 1' : 'Тест-1'}:</h4>
+            <textarea aria-label={en ? 'Test 1' : 'Тест-1'} class="listing">{test1}</textarea>
+        </div>
+        <div class="program">
+            <h4>{en ? 'Test 4' : 'Тест-4'}:</h4>
+            <textarea aria-label={en ? 'Test 4' : 'Тест-4'} class="listing">{test4}</textarea>
+        </div>
+        <div style="clear: both;"></div>
+    </li>
+    <li>
+        {en ? <>Press <strong>Boot</strong> to read the tape into memory.</> : 'Выполнить начальный пуск (кнопка «Нач. пуск»)'}
+    </li>
+    <li>
+        {en ? <>To run one instruction at a time, enable <strong>Single step</strong> and press <strong>Start</strong> for each instruction.</> : 'При необходимости включить «Однотактный» режим выполнения и осуществлять выполнение программы по одной операции, кнопкой «Пуск»'}
+    </li>
+    <li>
+        {en ? <>Look for <code>ТЕСТ1</code> or <code>ТЕСТ4</code> on the EUM-46 printer. The original programs print in Cyrillic.</> : 'После прохождения программы «Тест-1», на устройство ЭУМ будет выведена надпись «ТЕСТ1», а программы «Тест-4» — «ТЕСТ4»'}
+    </li>
+</ol>

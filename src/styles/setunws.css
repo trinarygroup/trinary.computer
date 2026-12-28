@@ -1,0 +1,40 @@
+#setunws {
+  @apply flow-root min-w-[46rem];
+  &.terminal { min-width: 0; }
+  &.terminal > svg { display: none; }
+  .toolbar, .peripherals { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .toolbar { align-items: center; gap: .4rem; margin-bottom: .6rem; font-size: .85rem; }
+  .toolbar button { height: auto; line-height: 1.5; padding: .35rem .7rem; }
+  .toolbar button[aria-pressed=true] { background: #33486a; color: white; border-color: #33486a; }
+  button:not(:disabled) { cursor: pointer; }
+
+  svg {
+    @apply mb-2.5 block h-auto w-full rounded-[5px] bg-[#f7f7f7];
+    font: 10px Monaco, Consolas, 'Liberation Mono', Courier, monospace;
+    text-anchor: middle;
+    user-select: none;
+  }
+  .register > text { font-size: 13px; }
+  [role=button]:not([aria-disabled=true]) { cursor: pointer; }
+  [role=button]:focus-visible { outline: 2px solid #369; }
+
+  .reader { @apply mr-[1em] mb-[1em] text-[0.8em]; }
+  label, .printer > :first-child { @apply block bg-[#f0f0f0] py-[0.3em] text-center; }
+  label { @apply mb-[5px] w-[10em]; }
+  textarea {
+    @apply mb-[5px] block h-[150px] w-[11em] overflow-x-hidden overflow-y-scroll rounded-[3px] text-[1em] tracking-[0.3em];
+    padding: 0 0 0 0.3em;
+    font-family: 'Lucida Console', monospace;
+    border: 1px solid #ccc;
+  }
+  button { @apply h-[2.8rem] px-6 py-0 text-[0.8rem] leading-[2.8rem]; }
+  .printer {
+    @apply mr-[1em] mb-[1em] rounded-[5px] pb-[0.5em];
+    border: 1px solid #ccc;
+  }
+  .output {
+    @apply h-[100px] w-[150px] overflow-auto whitespace-pre-wrap p-[0.5em];
+    overflow-wrap: anywhere;
+    border: 1px solid #ccc;
+  }
+}
