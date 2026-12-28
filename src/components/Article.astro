@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { marked } from 'marked';
+
+interface Props { entry: CollectionEntry<'kb'> }
+const { data, body = '' } = Astro.props.entry;
+// The archive includes whole HTML documents with blank lines inside MathML
+// and preformatted listings. A Markdown parser would split these blocks.
+const html = body.trimStart().startsWith('<') ? body : marked.parse(body, { async: false });
+---
+<article class="prose max-w-none" itemscope itemtype="https://schema.org/Article">
+  <time itemprop="datePublished" datetime={data.date.toISOString()}>
+    {data.date.toLocaleDateString(data.locale, { dateStyle: 'long', timeZone: 'UTC' })}
+  </time>
+  <div itemprop="articleBody" set:html={html} />
+</article>
