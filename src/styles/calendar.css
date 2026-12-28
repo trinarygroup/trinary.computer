@@ -1,0 +1,46 @@
+.calendar {
+  td { @apply border-none; }
+  .year { color: #f50; }
+  .calendar-month { @apply mr-5 mb-5 inline-block align-top; }
+  .month-name { @apply pl-[7px] text-left text-[#888a85]; }
+  .day {
+    @apply px-[7px] py-0.5 text-right text-[12px];
+    font-family: Menlo, 'DejaVu Sans Mono', 'Courier New', monospace;
+  }
+  .day-names .day {
+    @apply px-0 text-center text-[11px] text-[#888a85];
+    font-family: inherit;
+  }
+  .holyday { color: #ff4a08; }
+  .highlight { @apply rounded-[2px] bg-[#ff4a08] text-white; }
+
+  &.nonary {
+    .day, .year { @apply uppercase; }
+    .day-names .day { @apply normal-case; }
+  }
+
+  &.trinary.triangle {
+    --sign-size: 10px;
+    --sign-dark: #1393ff;
+    --sign-light: #d4ecff;
+    line-height: 0;
+
+    .year { --sign-size: 45px; }
+    .day { @apply w-10 p-0; }
+    .day.holyday {
+      --sign-dark: #ae06e8;
+      --sign-light: #dec1e8;
+    }
+    .sign-view { @apply inline-block align-top text-[0px]; }
+    .sign-view.minus {
+      border-left: var(--sign-size) solid var(--sign-dark);
+      border-top: var(--sign-size) solid var(--sign-light);
+    }
+    .sign-view.plus {
+      border-right: var(--sign-size) solid var(--sign-dark);
+      border-bottom: var(--sign-size) solid var(--sign-light);
+    }
+    .calendar-month { @apply mr-[30%] mb-0; }
+    .month-name, .day-names { @apply hidden; }
+  }
+}
