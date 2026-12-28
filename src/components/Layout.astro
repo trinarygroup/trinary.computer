@@ -1,0 +1,56 @@
+---
+import type { Page } from '../catalog';
+import { local, ui } from '../i18n';
+import '../styles/site.css';
+
+interface Props { page: Page; translation?: Page }
+const { page, translation } = Astro.props;
+const { locale, path, title, description } = page;
+const text = ui[locale];
+const other = locale === 'en' ? 'ru' : 'en';
+const section = page.article ? 'kb' : 'projects';
+const switchPath = translation?.path ?? local(other, `/${section}/`);
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang={locale} data-translation-key={page.key}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={page.article ? 'article' : 'website'} />
+    <link rel="canonical" href={canonical} />
+    {translation && [page, translation].map(p => <link rel="alternate" hreflang={p.locale} href={new URL(p.path, Astro.site)} />)}
+    <link rel="alternate" type="application/rss+xml" title={text.site} href="/feed.xml" />
+    <link rel="icon" href="/assets/trinary.group.png" />
+  </head>
+  <body class:list={{ display: page.minimal, mobile: page.slug === 'sinchron/mobile/i/' }}>
+    <header class="top">
+      <nav class="wrap flex flex-wrap items-center gap-4 py-4">
+        <a class="brand mr-auto flex items-center gap-2" href={local(locale, '/')}>
+          <img width="32" height="32" src="/assets/trinary.group.png" alt="" /> {text.site}
+        </a>
+        <a href={local(locale, '/projects/')}>{text.projects}</a>
+        <a href={local(locale, '/kb/')}>{text.kb}</a>
+        <span class="languages">
+          {(['en','ru'] as const).map(lang => <>
+            {lang === 'ru' && ' / '}
+            <a lang={lang} data-switch={lang !== locale ? '' : undefined} aria-current={lang === locale ? 'page' : undefined}
+              href={lang === locale ? path : switchPath}>
+              {lang === 'en' ? 'English' : 'Русский'}
+            </a>
+          </>)}
+        </span>
+      </nav>
+    </header>
+    <main class:list={{ 'wrap py-8': !page.minimal }}>
+      {!page.minimal && <h1>{page.heading}</h1>}
+      <slot />
+    </main>
+    {!page.minimal && <footer class="wrap py-6"><a href="https://github.com/trinarygroup">GitHub · trinarygroup</a></footer>}
+  </body>
+</html>

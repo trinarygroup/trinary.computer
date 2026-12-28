@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trinary.computer/sitemap.xml

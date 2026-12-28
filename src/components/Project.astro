@@ -1,0 +1,45 @@
+---
+import type { Page } from '../catalog';
+import Calculator from './Calculator.svelte';
+import Calendar from './Calendar.svelte';
+import Encoder from './Encoder.svelte';
+import Setun from './Setun.astro';
+import QuickStart from './QuickStart.astro';
+import Clock from './Clock.svelte';
+import Ute from './Ute.svelte';
+import UteHalfAdder from './UteHalfAdder.svelte';
+import UteEn from '../projects/en/ute.md';
+import UteRu from '../projects/ru/ute.md';
+interface Props { page: Page }
+const { page } = Astro.props;
+const { slug, locale, minimal } = page;
+const files = import.meta.glob<string>('../projects/*/*.html', { query: '?raw', import: 'default', eager: true });
+const file = slug?.split('/').filter(Boolean).at(-1);
+const content = files[`../projects/${locale}/${file}.html`];
+const setun = slug === 'setunws/';
+const quickStart = slug === 'setunws/quick-start';
+const translator = slug === 'translator/';
+const encoder = slug === 'thencoder/';
+const calendar = slug === 'calendar/';
+const ute = slug === 'ute/';
+const UteGuide = locale === 'ru' ? UteRu : UteEn;
+if (!content && !minimal && !setun && !quickStart && !translator && !encoder && !calendar && !ute) throw new Error(`Missing project: ${slug}`);
+---
+{translator && <>
+  <p>{page.description}</p>
+  <Calculator client:load locale={locale} />
+</>}
+{ute && <>
+  <p>{page.description}</p>
+  <Ute client:load locale={locale} />
+  <div class="prose"><UteGuide /></div>
+  <UteHalfAdder client:visible locale={locale} />
+</>}
+{encoder && <Encoder client:load locale={locale} />}
+{calendar && <Calendar client:load locale={locale} />}
+{setun && <Setun locale={locale} />}
+{quickStart && <div class="prose"><QuickStart locale={locale} /></div>}
+{slug?.startsWith('sinchron/') && (
+  <Clock client:load locale={locale} mode={slug === 'sinchron/mobile/i/' ? 'mobile' : minimal ? 'fullscreen' : 'inline'} />
+)}
+{content && <div class="prose" set:html={content} />}

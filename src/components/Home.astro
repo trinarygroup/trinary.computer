@@ -1,0 +1,45 @@
+---
+import Calculator from './Calculator.svelte';
+import Calendar from './Calendar.svelte';
+import Clock from './Clock.svelte';
+import { local, ui, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = ui[locale];
+const cost = local(locale, '/kb/04b1e68c-7add-426d-bed3-a0dab0ec452d');
+const arithmetic = local(locale, '/kb/3d3703c1-75fb-4bf8-9041-a27d34a30508');
+const logic = local(locale, '/kb/5267fd6d-6395-49ec-a9b7-e10709c83995');
+---
+<div class="home">
+  <div class="prose">
+    {locale === 'en' ? <>
+      <p>Balanced ternary is a positional number system with base 3. Its digits −, 0 and + represent −1, 0 and +1. It is the <a href={cost}>most economical integer base</a> when the cost of each digit is proportional to the base.</p>
+      <p>The sign is built into the digits themselves:</p>
+      <ul>
+        <li>The first nonzero digit tells you the sign of the number.</li>
+        <li>Swapping + and − negates a number.</li>
+        <li>Dropping the least significant digits rounds to the nearest remaining place.</li>
+      </ul>
+      <p>See <a href={arithmetic}>Ternary arithmetic</a>.</p>
+      <p>The <a href="/projects/setunws/">Setun computer</a> demonstrated the <a href={logic}>use of ternary code and three-valued logic in computers</a>. The <a href="/projects/dssp/">DSSP programming system</a> applied ternary logic to structured programming.</p>
+    </> : <>
+      <p>Троичная симметричная система счисления — позиционная целочисленная система счисления по основанию 3 со значениями −1, 0, +1 (для записи используются символы: +, 0, −). <a href={cost}>Самая экономичная</a> среди целочисленных позиционных систем.</p>
+      <p>Ключевая особенность троичной симметричной системы — наличие знака числа в самом алфавите:</p>
+      <ul>
+        <li>однозначно определяется знак числа по самому числу;</li>
+        <li>простота выполнения арифметических операций;</li>
+        <li>механизм округления чисел простым отбрасыванием младших разрядов.</li>
+      </ul>
+      <p>См. <a href={arithmetic}>Троичная арифметика</a>.</p>
+      <p><a href={logic}>Использование троичного кода и трехзначной логики в компьютерах</a> имеет неоспоримое преимущество перед двоичными системами, что было продемонстрировано эксплуатацией троичного компьютера Сетунь. Эффективность троичной логики в языках программирования была реализована в ДССП.</p>
+    </>}
+  </div>
+  <aside>
+    <h2><a href={local(locale, '/projects/translator/')}>{text.calculator}</a></h2>
+    <Calculator client:visible locale={locale} compact />
+    <h2><a href={local(locale, '/projects/sinchron/')}>{text.clock}</a></h2>
+    <Clock client:visible locale={locale} />
+    <h2><a href={local(locale, '/projects/calendar/')}>{text.calendar}</a></h2>
+    <Calendar client:visible locale={locale} compact />
+  </aside>
+</div>

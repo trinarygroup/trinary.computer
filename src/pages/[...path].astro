@@ -1,0 +1,54 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import Home from '../components/Home.astro';
+import Article from '../components/Article.astro';
+import Project from '../components/Project.astro';
+import { catalog, projects, type Page } from '../catalog';
+import { local } from '../i18n';
+
+export async function getStaticPaths() {
+  const pages = await catalog();
+  const routes = [];
+  for (const page of pages) {
+    const translation = pages.find(p => p.key === page.key && p.locale !== page.locale);
+    const path = page.path.slice(1).replace(/\/$/, '') || undefined;
+    routes.push({ params: { path }, props: { page, translation } });
+    // Older translations have separate UUIDs. Keep their Russian shortcuts working.
+    const shortcut = page.locale === 'ru' && page.article ? page.path.slice(3) : undefined;
+    const alias = shortcut && shortcut !== translation?.path ? shortcut : page.previousPermalink;
+    if (alias) routes.push({ params: { path: alias.slice(1) }, props: { page, redirect: true } });
+  }
+  return routes;
+}
+interface Props { page: Page; translation?: Page; redirect?: boolean }
+const { page, translation, redirect } = Astro.props;
+const { locale, key } = page;
+const articles = key === 'kb' ? (await catalog()).filter(p => p.article)
+  .sort((a,b) => b.date!.getTime() - a.date!.getTime()) : [];
+const entry = page.article && !redirect ? await getEntry('kb', page.article) : undefined;
+const index = projects.filter(p => p.order).sort((a,b) => a.order! - b.order!);
+---
+{redirect ? <html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{page.title}</title>
+    <meta http-equiv="refresh" content={`0;url=${page.path}`} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><a href={page.path}>{page.title}</a></body>
+</html> : <Layout page={page} translation={translation}>
+  {key === 'home' && <Home locale={locale} />}
+  {key === 'projects' && index.map(project => {
+    const details = project[locale];
+    return <section>
+      <h2><a href={local(locale, `/projects/${project.slug}`)}>{details.name}</a></h2>
+      <p>{details.description}</p>
+    </section>;
+  })}
+  {key === 'kb' && <ul class="articles">
+    {articles.filter(p => p.locale === locale).map(p => <li><a href={p.path}>{p.title}</a></li>)}
+  </ul>}
+  {page.slug && <Project page={page} />}
+  {entry && <Article entry={entry} />}
+</Layout>}

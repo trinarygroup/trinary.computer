@@ -1,0 +1,67 @@
+/* No preflight: the original controls and SVG emulator depend on browser defaults. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../components');
+@import './calendar.css';
+@import './setunws.css';
+@source '../projects';
+@plugin '@tailwindcss/typography';
+
+body { margin: 0; color: #333; font: 16px/1.6 system-ui, sans-serif; }
+.wrap { max-width: 62rem; width: 92%; margin: auto; }
+.top { border-top: 5px solid #444; border-bottom: 1px solid #d5c8f7; }
+footer { margin-top: 2rem; border-top: 1px solid #ddd; }
+a, .prose a { color: #275baf; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+.brand, [aria-current] { color: #333; }
+.brand { font-size: 1.5rem; }
+.languages { font-size: .9rem; }
+h1, h2 { font-weight: 400; line-height: 1.25; }
+h1 { margin-top: 0; font-size: clamp(1.6rem, 4vw, 2.45rem); overflow-wrap: anywhere; }
+small, time { color: #626262; font-size: .9rem; }
+.articles li { margin-bottom: .65rem; }
+.home { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) 21rem; }
+aside { min-width: 0; }
+aside h2 { margin: 1.5rem 0 .75rem; font-size: 1.1rem; }
+aside h2:first-child { margin-top: 0; }
+.prose { max-width: none; overflow-wrap: anywhere; }
+article.prose img { display: block; max-width: 100%; height: auto; }
+.prose math { font-family: math; font-size: 1.1em; overflow-wrap: normal; }
+.prose pre, .prose table, .prose math[display=block] { display: block; overflow-x: auto; }
+.prose pre { white-space: pre; }
+.prose table, .encoded-results table { border-collapse: collapse; }
+.prose :is(td, th), .encoded-results :is(td, th) { padding: .5rem; border: 1px solid #ddd; overflow-wrap: normal; }
+.arithmetic-steps { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1rem 3rem; margin-block: 1.5rem; }
+.prose table.arithmetic-example {
+  display: table;
+  width: auto;
+  margin: 1.5rem auto;
+  font: 1.25rem/1.5 var(--font-mono, monospace);
+  font-variant-ligatures: none;
+}
+.prose .arithmetic-steps .arithmetic-example { margin: 0; }
+.arithmetic-example caption { font: 500 .9rem/1.5 system-ui, sans-serif; margin-bottom: .5rem; }
+.prose .arithmetic-example :is(tr, tfoot, td) { border: 0; }
+.prose .arithmetic-example td { padding: .1em .25em; text-align: right; white-space: pre; }
+.prose .arithmetic-example td:last-child { padding-left: 1.5em; color: #626262; font-size: .85em; vertical-align: middle; }
+.prose .arithmetic-example :is(tbody + tbody, tfoot) tr:first-child td:first-child { border-top: 1px solid currentColor; }
+.arithmetic-example tfoot { font-weight: 700; }
+/* Keep the place value of shifted products when copied or read aloud. */
+.arithmetic-example .shift { opacity: 0; }
+.input-group { display: grid; grid-template-columns: 35% 1fr; align-items: center; margin: .4rem 0; }
+.compact .input-group { grid-template-columns: 3rem 1fr; font-size: .85rem; }
+.input-group input, select, #calendar_download, #encodesource, #encode, .listing { box-sizing: border-box; border: 1px solid #aaa; border-radius: .25rem; padding: .5rem; font: inherit; }
+.input-group input, #encodesource, .listing { width: 100%; min-width: 0; }
+.machine-translator input { font-family: var(--font-mono, monospace); letter-spacing: .05em; }
+.listing { font: 1rem monospace; height: 15rem; }
+[role=alert] { color: #a12020; }
+.clock canvas { display: block; width: 100%; height: 150px; }
+.display canvas { display: block; width: 100vw; height: 100vh; }
+.display.mobile { background: black; }
+.display .top { position: fixed; transform: translateY(-100%); background: white; width: 100%; }
+.display .top:focus-within { transform: none; }
+@media (max-width: 46rem) {
+  .home { grid-template-columns: 100%; }
+  .machine-translator:not(.compact) .input-group { grid-template-columns: 100%; }
+  .brand { width: 100%; }
+}
