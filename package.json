@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "check": "astro check && svelte-check --tsconfig ./tsconfig.json",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:widgets": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.7",
