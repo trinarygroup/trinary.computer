@@ -36,6 +36,7 @@ const canonical = new URL(path, Astro.site);
         </a>
         <a href={local(locale, '/projects/')}>{text.projects}</a>
         <a href={local(locale, '/kb/')}>{text.kb}</a>
+        <a href={local(locale, '/glossary/')}>{text.glossary}</a>
         <span class="languages">
           {(['en','ru'] as const).map(lang => <>
             {lang === 'ru' && ' / '}

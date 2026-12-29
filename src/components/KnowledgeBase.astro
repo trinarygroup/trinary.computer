@@ -1,0 +1,61 @@
+---
+import { catalog } from '../catalog';
+import type { Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+// Both languages follow the same reading order, keyed by translationKey.
+const topics = [
+  { ru: 'Системы счисления', en: 'Number systems', keys: [
+    '04b1e68c-7add-426d-bed3-a0dab0ec452d', // Economy of number systems
+    'alphabet',
+    '3d3703c1-75fb-4bf8-9041-a27d34a30508', // Ternary arithmetic
+    'prefixes',
+    'bcdb3d94-3134-4fcd-8bec-c5777fadf03d', // Balanced nonary
+  ] },
+  { ru: 'Алгоритмы и кодирование', en: 'Algorithms and coding', keys: [
+    'd2fccf99-7a5e-4930-9692-80b3803bc7ee', // Neighboring bases
+    'f5f47acb-a3dc-40cd-967a-154a5426b9a4', // Balanced bases
+    'd0085167-8832-466b-8cba-cc2e377e84c3', // Huffman coding
+  ] },
+  { ru: 'Логика и схемотехника', en: 'Logic and circuits', keys: [
+    '0e3214b4-2f3b-47b3-9531-1c594015f8f6', // Three-valued logic
+    '5267fd6d-6395-49ec-a9b7-e10709c83995', // Ternary code in computers
+    'triggers',
+  ] },
+  { ru: 'Программирование', en: 'Programming', keys: [
+    '0aceeb07-984d-415a-be75-2eb01bff5d9a', // Introduction to DSSP
+    '61842447-f0ee-416c-9042-3b0188643d64', // Basic commands
+    'e6327cf8-cb6e-42f6-be45-7e4ff2ef8d6f', // DSSP-80 examples
+    '21b9444c-309d-4639-bff1-aa0e4638f08c', // Practical guide
+    'd62d8074-50eb-422e-b571-fe2a9ab80584', // RAYA
+    'b072e4dd-defd-46a7-ae2e-7180d31eb98c', // Microcontroller debugging
+  ] },
+  { ru: 'История и библиография', en: 'History and bibliography', keys: [
+    'e9ed204a-99e3-443f-a328-275a507e4511', // Fowler’s machine
+    '49c1bafa-0725-42aa-9ec6-4c4d470cc960', // People
+    'e62fcffa-9512-4f59-a5b7-c43d510f6226', // Publications
+  ] },
+];
+
+const remaining = new Map((await catalog())
+  .filter(p => p.article && p.locale === locale)
+  .map(p => [p.key, p]));
+const groups = topics.map(topic => ({
+  title: topic[locale],
+  articles: topic.keys.flatMap(key => {
+    const article = remaining.get(`kb/${key}`);
+    if (!article) return [];
+    remaining.delete(article.key);
+    return [article];
+  }),
+}));
+groups.push({ title: locale === 'ru' ? 'Другие статьи' : 'Other articles', articles: [...remaining.values()] });
+---
+{groups.filter(group => group.articles.length).map(({ title, articles }) => <section>
+  <h2>{title}</h2>
+  <ul class="articles">
+    {articles.map(p => <li><a href={p.path}>{p.title}</a></li>)}
+  </ul>
+</section>)}

@@ -5,7 +5,9 @@ export const local = (locale: Locale, path: string) => locale === 'ru' ? `/ru${p
 const en = {
   site: 'Trinary', home: 'Ternary logic and digital computing',
   description: 'Balanced ternary arithmetic, three-valued logic and the history of ternary computing. Explore the Setun emulator, DSSP, clocks and coding tools.',
-  projects: 'Projects', kb: 'Knowledge base',
+  projects: 'Projects', kb: 'Knowledge base', glossary: 'Glossary',
+  glossaryDescription: 'Definitions and examples from ternary arithmetic, hardware and programming.',
+  alphabet: 'Alphabetical index', seeAlso: 'See also',
   calculator: 'Ternary calculator', clock: 'Sinchron ternary clock', calendar: 'Ternary calendar',
   bases: ['Binary', 'Balanced ternary', 'Octal', 'Balanced nonary', 'Decimal', 'Hexadecimal'] as const,
   invalid: 'Use only the digits shown for this base.',
@@ -17,7 +19,9 @@ export const ui: Record<Locale, Dictionary> = {
   ru: {
     site: 'Тринари', home: 'Троичная логика и троичная цифровая техника',
     description: 'Троичная симметричная система счисления, троичная логика и история троичных вычислений. Эмулятор Сетуни, ДССП, часы и системы кодирования.',
-    projects: 'Проекты', kb: 'База знаний',
+    projects: 'Проекты', kb: 'База знаний', glossary: 'Глоссарий',
+    glossaryDescription: 'Термины троичной арифметики, вычислительной техники и программирования с примерами.',
+    alphabet: 'Алфавитный указатель', seeAlso: 'См. также',
     calculator: 'Троичный калькулятор', clock: 'Троичные часы «Синхрон»', calendar: 'Троичный календарь',
     bases: ['Двоичная', 'Троичная симметричная', 'Восьмеричная', 'Девятеричная симметричная', 'Десятичная', 'Шестнадцатеричная'],
     invalid: 'Используйте только указанные цифры этой системы счисления.',

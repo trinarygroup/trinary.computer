@@ -1,0 +1,51 @@
+---
+import { marked } from 'marked';
+import { glossary } from '../glossary';
+import { ui, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = ui[locale];
+const terms = Object.entries(glossary).sort(([, a], [, b]) => a.title[locale].localeCompare(b.title[locale], locale));
+const groups = [...Map.groupBy(terms, ([, term]) => term.title[locale][0].toLocaleUpperCase(locale))];
+---
+<div class="glossary">
+  <nav aria-label={text.alphabet} class="flex flex-wrap gap-4">
+    {groups.map(([letter]) => <a href={`#letter-${letter}`}>{letter}</a>)}
+  </nav>
+  {groups.map(([letter, entries]) => <section>
+    <h2 id={`letter-${letter}`}>{letter}</h2>
+    {entries.map(([id, term]) => <section>
+      <h3 id={id}>
+        <a href={`#${id}`}>{term.title[locale]}</a>
+        {term.aliases?.[locale].length ? <small> ({term.aliases[locale].join(', ')})</small> : null}
+      </h3>
+      <div set:html={marked.parse(term.definition[locale], { async: false })} />
+      {term.related?.length ? <small>
+        {text.seeAlso}: {term.related.map((target, i) => <>{i > 0 && ', '}<a href={`#${target}`}>{glossary[target].title[locale]}</a></>)}
+      </small> : null}
+    </section>)}
+  </section>)}
+</div>
+
+<script is:inline>
+  // Term anchors are shared across languages, but alphabetical groups are not.
+  function syncGlossaryLink() {
+    const target = document.getElementById(location.hash.slice(1));
+    document.querySelector('a[data-switch]').hash = target?.matches('.glossary h3') ? target.id : '';
+  }
+  syncGlossaryLink();
+  window.addEventListener('hashchange', syncGlossaryLink);
+</script>
+
+<style>
+  .glossary { max-width: 46rem; overflow-wrap: anywhere; }
+  nav a { font-size: 1.15rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  h2 { margin: 2rem 0 0; border-bottom: 1px solid #ddd; color: #626262; }
+  h3 { margin: 1.25rem 0 0; line-height: 1.4; }
+  h3 a { color: inherit; }
+  h3:target a { color: #275baf; text-decoration: underline; }
+  small { font-weight: 400; }
+  .glossary :global(p) { margin: .4rem 0; }
+</style>

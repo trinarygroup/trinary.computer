@@ -1,4 +1,4 @@
-<p><a href="/projects/setunws/">Setun WS</a> emulates the Soviet Setun ternary computer. The control panel shows the registers and switches. Below it are the punched tape readers, printer and memory banks.</p>
+<p><a href="/projects/setunws/">Setun WS</a> emulates the Soviet <a href="/glossary/#setun">Setun</a> ternary computer. The control panel shows the <a href="/glossary/#ternary-register">registers</a> and switches. Below it are the punched tape readers, printer and memory banks.</p>
 <h2>Running a program</h2>
 <ol>
   <li>Copy a program from the <a href="/projects/setunws/quick-start">quick start</a>. Paste it into the FT-1 reader and click <strong>Load tape</strong>.</li>
@@ -10,7 +10,7 @@
 <h2>Memory and peripherals</h2>
 <p>Like the original machine, the emulator has three banks of 54 memory locations. Addresses and contents can be written in ternary or nonary. On Setun, a nine-trit shift register converted serial input to parallel data for storage and serialized each word read from memory.</p>
 <p>FT-1 and FT-2 are photoelectric punched tape readers. The original machine could print on an EUM-46 electric typewriter or punch a tape. The emulator implements part of the typewriter’s functionality.</p>
-<h2>Registers</h2>
+<h2 id="registers">Registers</h2>
 <ul>
   <li><strong>S</strong> is the 18-trit result register. It shifts in either direction. A multiplication can copy S into R as the multiplier or use S as the multiplicand. Values from memory and the normalization shift count pass through the adder on their way to S.</li>
   <li><strong>R</strong> holds the multiplier. Its 18 flip-flops control the multiplier gates.</li>

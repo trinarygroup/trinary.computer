@@ -62,10 +62,11 @@ export async function catalog() {
   const pages: Page[] = [];
   for (const locale of locales) {
     const text = ui[locale];
-    for (const key of ['home', 'projects', 'kb'] as const) {
+    for (const key of ['home', 'projects', 'kb', 'glossary'] as const) {
       const home = key === 'home';
       pages.push({ locale, key, path: local(locale, home ? '/' : `/${key}/`),
-        title: home ? text.site : text[key], heading: text[key], description: text.description });
+        title: home ? text.site : text[key], heading: text[key],
+        description: key === 'glossary' ? text.glossaryDescription : text.description });
     }
     for (const { slug, minimal, ...project } of projects) {
       const details = project[locale];

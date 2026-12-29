@@ -1,5 +1,6 @@
 import { globSync, readFileSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { glossary } from '../src/glossary.ts';
 import { parseHTML, parseXML } from './dom.mjs';
 
 const origin = 'https://trinary.computer';
@@ -110,6 +111,24 @@ for (const [path, doc] of pages) {
     }
   }
 }
+for (const path of ['/glossary/', '/ru/glossary/']) {
+  const doc = pages.get(path);
+  assert.ok(doc, `Missing ${path}`);
+  const lang = doc.documentElement.lang;
+  const headings = [...doc.querySelectorAll('main h3[id]')];
+  assert.deepEqual(headings.map(h => h.id).sort(), Object.keys(glossary).sort(), `${path}: missing or duplicate terms`);
+  const titles = headings.map(h => h.querySelector('a').textContent);
+  assert.deepEqual(titles, [...titles].sort(new Intl.Collator(lang).compare), `${path}: incorrect term order`);
+  const letters = new Set(titles.map(title => title[0].toLocaleUpperCase(lang)));
+  assert.deepEqual(Array.from(doc.querySelectorAll('main nav a'), a => a.textContent), [...letters], `${path}: incorrect alphabet`);
+  for (const heading of headings) {
+    const term = glossary[heading.id];
+    const links = heading.parentElement.querySelectorAll('small a');
+    assert.equal(heading.querySelector('a').textContent, term.title[lang]);
+    assert.deepEqual(Array.from(links, a => a.hash.slice(1)), term.related ?? [], `${path}#${heading.id}: incorrect related terms`);
+  }
+}
+
 const sitemap = parseXML(read('/sitemap.xml'));
 const locations = Array.from(sitemap.querySelectorAll('url > loc'), el => el.textContent);
 assert.deepEqual(locations.sort(), [...pages.keys()].map(path => origin + path).sort(), 'Sitemap must contain every canonical exactly once');

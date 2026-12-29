@@ -3,6 +3,8 @@ import { getEntry } from 'astro:content';
 import Layout from '../components/Layout.astro';
 import Home from '../components/Home.astro';
 import Article from '../components/Article.astro';
+import KnowledgeBase from '../components/KnowledgeBase.astro';
+import Glossary from '../components/Glossary.astro';
 import Project from '../components/Project.astro';
 import { catalog, projects, type Page } from '../catalog';
 import { local } from '../i18n';
@@ -10,6 +12,14 @@ import { local } from '../i18n';
 export async function getStaticPaths() {
   const pages = await catalog();
   const routes = [];
+  const mergedArticles = new Map([
+    // Powers of three → Ternary arithmetic.
+    ['/kb/3d3703c1-75fb-4bf8-9041-a27d34a30508', ['/kb/d2fb23e9-3e59-4068-b4c6-db5c930f1014', '/kb/26043378-63fb-40e3-b0ba-7d5db5529424']],
+    ['/ru/kb/3d3703c1-75fb-4bf8-9041-a27d34a30508', ['/ru/kb/d2fb23e9-3e59-4068-b4c6-db5c930f1014']],
+    // Fowler archive video → Fowler’s ternary calculating machine.
+    ['/kb/e9ed204a-99e3-443f-a328-275a507e4511', ['/kb/e5ceb2c1-79ef-416e-a761-941291033579', '/kb/803e2100-837d-4330-a830-0fff90e42a95']],
+    ['/ru/kb/e9ed204a-99e3-443f-a328-275a507e4511', ['/ru/kb/e5ceb2c1-79ef-416e-a761-941291033579']],
+  ]);
   for (const page of pages) {
     const translation = pages.find(p => p.key === page.key && p.locale !== page.locale);
     const path = page.path.slice(1).replace(/\/$/, '') || undefined;
@@ -17,15 +27,16 @@ export async function getStaticPaths() {
     // Older translations have separate UUIDs. Keep their Russian shortcuts working.
     const shortcut = page.locale === 'ru' && page.article ? page.path.slice(3) : undefined;
     const alias = shortcut && shortcut !== translation?.path ? shortcut : page.previousPermalink;
-    if (alias) routes.push({ params: { path: alias.slice(1) }, props: { page, redirect: true } });
+    const merged = mergedArticles.get(page.path) ?? [];
+    for (const from of [alias, ...merged]) {
+      if (from) routes.push({ params: { path: from.slice(1) }, props: { page, redirect: true } });
+    }
   }
   return routes;
 }
 interface Props { page: Page; translation?: Page; redirect?: boolean }
 const { page, translation, redirect } = Astro.props;
 const { locale, key } = page;
-const articles = key === 'kb' ? (await catalog()).filter(p => p.article)
-  .sort((a,b) => b.date!.getTime() - a.date!.getTime()) : [];
 const entry = page.article && !redirect ? await getEntry('kb', page.article) : undefined;
 const index = projects.filter(p => p.order).sort((a,b) => a.order! - b.order!);
 ---
@@ -46,9 +57,8 @@ const index = projects.filter(p => p.order).sort((a,b) => a.order! - b.order!);
       <p>{details.description}</p>
     </section>;
   })}
-  {key === 'kb' && <ul class="articles">
-    {articles.filter(p => p.locale === locale).map(p => <li><a href={p.path}>{p.title}</a></li>)}
-  </ul>}
+  {key === 'kb' && <KnowledgeBase locale={locale} />}
+  {key === 'glossary' && <Glossary locale={locale} />}
   {page.slug && <Project page={page} />}
   {entry && <Article entry={entry} />}
 </Layout>}
