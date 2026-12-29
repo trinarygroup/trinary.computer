@@ -1,0 +1,29 @@
+{
+  "name": "trinary-computer",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && svelte-check --tsconfig ./tsconfig.json",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@expo-google-fonts/pt-mono": "^0.4.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "jspdf": "^4.2.1",
+    "marked": "^18.4.4",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "svelte-check": "^4.8.2",
+    "typescript": "~6.0.3"
+  }
+}
