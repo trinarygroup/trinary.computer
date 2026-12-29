@@ -51,6 +51,11 @@ const canonical = new URL(path, Astro.site);
       {!page.minimal && <h1>{page.heading}</h1>}
       <slot />
     </main>
-    {!page.minimal && <footer class="wrap py-6"><a href="https://github.com/trinarygroup">GitHub · trinarygroup</a></footer>}
+    {!page.minimal && (
+      <footer class="wrap flex flex-wrap justify-between gap-4 py-6">
+        <span>© {new Date().getFullYear()}</span>
+        <a href="https://github.com/trinarygroup">GitHub · trinarygroup</a>
+      </footer>
+    )}
   </body>
 </html>
