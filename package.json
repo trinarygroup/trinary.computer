@@ -8,6 +8,7 @@
     "check": "astro check && svelte-check --tsconfig ./tsconfig.json",
     "build": "astro build",
     "preview": "astro preview",
+    "verify:site": "node tests/verify.mjs",
     "test:widgets": "node --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
     "svelte-check": "^4.8.2",
     "typescript": "~6.0.3"
   }
