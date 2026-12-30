@@ -9,7 +9,7 @@
 
 body { margin: 0; color: #333; font: 16px/1.6 system-ui, sans-serif; }
 .wrap { max-width: 62rem; width: 92%; margin: auto; }
-.top { border-top: 5px solid #444; border-bottom: 1px solid #d5c8f7; }
+.top { border-top: 5px solid #3A0897; border-bottom: 1px solid #E0609A; }
 footer { margin-top: 2rem; border-top: 1px solid #ddd; }
 a, .prose a { color: #275baf; text-decoration: none; }
 a:hover, a:focus-visible { text-decoration: underline; }
